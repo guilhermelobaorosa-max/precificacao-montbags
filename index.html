@@ -118,11 +118,11 @@ body{
   position:sticky;top:0;z-index:15;background:var(--card);
   border-bottom:1px solid var(--line);box-shadow:0 4px 14px -12px rgba(0,0,0,.5);
 }
-.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0 8px}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 6px}
 .tab{
   border:0;background:none;color:var(--ink-3);cursor:pointer;
-  font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  padding:14px 4px 11px;border-bottom:3px solid transparent;min-height:48px;
+  font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  padding:14px 2px 11px;border-bottom:3px solid transparent;min-height:48px;
 }
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold-deco)}
 
@@ -308,6 +308,113 @@ button:focus-visible{outline:2px solid var(--gold-deco);outline-offset:2px}
 .badge.ok{background:var(--good-soft);color:var(--good)}
 .empty{font-size:13px;color:var(--ink-3);text-align:center;padding:16px 6px;line-height:1.5}
 
+/* ---------- Pipeline de leads ---------- */
+.board{display:flex;flex-direction:column;gap:12px}
+.etapa{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.etapa-head{
+  display:flex;align-items:center;gap:9px;padding:11px 13px;
+  background:var(--card-2);border-bottom:1px solid var(--line);
+}
+.etapa-num{
+  flex:none;width:24px;height:24px;border-radius:999px;
+  background:var(--brand);color:var(--gold-deco);
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.etapa.fim .etapa-num{background:var(--good);color:#FFF}
+.etapa-nome{flex:1;min-width:0;font-size:13px;font-weight:800;letter-spacing:.02em}
+.etapa-nome small{
+  display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-2);margin-top:1px;
+}
+.etapa-cont{
+  flex:none;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+}
+.etapa-msg{border-bottom:1px solid var(--line);background:var(--card)}
+.etapa-msg summary{
+  list-style:none;cursor:pointer;padding:9px 13px;
+  font-size:12px;font-weight:700;color:var(--gold);
+}
+.etapa-msg summary::-webkit-details-marker{display:none}
+.etapa-msg summary::before{content:"✎ "}
+.etapa-msg .corpo{padding:0 13px 12px;display:flex;flex-direction:column;gap:7px}
+.etapa-msg textarea{
+  width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);line-height:1.45;
+  background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;
+  padding:10px 11px;min-height:96px;resize:vertical;
+}
+.etapa-msg textarea:focus-visible{
+  outline:none;border-color:var(--gold-deco);box-shadow:0 0 0 3px var(--accent-soft);
+}
+.zona{
+  padding:10px;display:flex;flex-direction:column;gap:8px;min-height:62px;
+  transition:background .12s ease;
+}
+.zona.alvo{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--gold-deco)}
+.zona .vazio{
+  font-size:12px;color:var(--ink-3);text-align:center;padding:11px 6px;
+  border:1.5px dashed var(--line);border-radius:10px;
+}
+
+.lead{
+  background:var(--card-2);border:1px solid var(--line);border-radius:11px;
+  padding:9px 10px;display:flex;flex-direction:column;gap:8px;
+}
+.lead.arrastando{opacity:.32}
+.lead-topo{display:flex;align-items:flex-start;gap:8px}
+.grip{
+  flex:none;width:30px;height:38px;border:0;background:none;cursor:grab;
+  color:var(--ink-3);font-size:15px;line-height:38px;text-align:center;
+  touch-action:none;padding:0;
+}
+.grip:active{cursor:grabbing}
+.lead-main{flex:1;min-width:0}
+.lead-main b{
+  display:block;font-size:14px;font-weight:700;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.lead-main .de{
+  display:block;font-family:var(--mono);font-size:12px;color:var(--ink-2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px;
+}
+.lead-main .obs{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+.lead-acoes{display:grid;grid-template-columns:1fr auto;gap:7px}
+.lead-acoes .msg,.lead-acoes .prox{
+  min-height:40px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  text-decoration:none;border:1.5px solid var(--line);padding:0 11px;
+}
+.lead-acoes .msg{background:var(--brand);border-color:var(--brand);color:#F6EEDB}
+.lead-acoes .msg:hover{filter:brightness(1.18)}
+.lead-acoes .prox{background:var(--card);color:var(--ink-2)}
+.lead-acoes .prox:hover{border-color:var(--gold-deco);color:var(--gold)}
+.lead-acoes .prox.vira{border-color:var(--good);color:var(--good)}
+
+/* cartão que acompanha o dedo durante o arraste */
+.fantasma{
+  position:fixed;z-index:60;pointer-events:none;margin:0;
+  box-shadow:0 14px 34px -10px rgba(0,0,0,.45);
+  border-color:var(--gold-deco);transform:rotate(-1.4deg);
+}
+body.arrastando-lead{user-select:none;-webkit-user-select:none}
+
+/* aviso flutuante */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;
+  background:var(--brand);color:#F6EEDB;border:1px solid var(--gold-deco);
+  border-radius:999px;padding:11px 18px;font-size:13px;font-weight:600;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:90vw;text-align:center;
+}
+.toast[hidden]{display:none}
+
+@media (min-width:760px){
+  .board{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
+
 /* ---------- Barra fixa ---------- */
 .sticky{
   position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
@@ -358,8 +465,9 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
 <nav class="tabs">
   <div class="wrap">
     <button type="button" class="tab" id="t-calc" aria-selected="true">Calcular</button>
+    <button type="button" class="tab" id="t-lead" aria-selected="false">Leads</button>
     <button type="button" class="tab" id="t-cli" aria-selected="false">Clientes</button>
-    <button type="button" class="tab" id="t-neg" aria-selected="false">Meu negócio</button>
+    <button type="button" class="tab" id="t-neg" aria-selected="false">Negócio</button>
   </div>
 </nav>
 
@@ -502,6 +610,45 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
   </section>
 </div>
 
+<!-- ================= LEADS ================= -->
+<div class="panel" id="p-lead" hidden>
+  <section class="sec">
+    <div class="sec-head"><span class="step">+</span><h2>Novo lead</h2></div>
+    <div class="card">
+      <div class="field">
+        <label for="lNome">Nome</label>
+        <input type="text" id="lNome" class="txt" placeholder="Ex.: Fernanda Lima">
+      </div>
+      <div class="field">
+        <label>De onde veio</label>
+        <div class="chips" id="lOrigem">
+          <button type="button" class="chip" data-origem="whatsapp" aria-pressed="true">WhatsApp</button>
+          <button type="button" class="chip" data-origem="instagram" aria-pressed="false">Instagram</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="lContato" id="lContatoLbl">Número do WhatsApp</label>
+        <input type="text" id="lContato" inputmode="tel" placeholder="(31) 99999-8888">
+      </div>
+      <div class="field">
+        <label for="lObs">O que ela quer <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+        <input type="text" id="lObs" class="txt" placeholder="Ex.: bolsa de praia, cor terracota">
+      </div>
+      <button type="button" class="btn btn-solid" id="lSalvar">Adicionar no Contato 1</button>
+      <p class="hint">Lead é quem demonstrou interesse e ainda não comprou. Anote na hora que a pessoa chamar — é o que você esquece depois que vira dinheiro perdido.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="step">·</span><h2>Funil de contato</h2></div>
+    <div class="board" id="board"></div>
+    <p class="hint" style="padding:10px 2px 0">
+      Arraste pelo <b>⠿</b> para mover entre etapas, ou use a seta <b>›</b>.
+      O botão escuro abre a conversa com a mensagem daquela etapa já escrita.
+    </p>
+  </section>
+</div>
+
 <!-- ================= CLIENTES ================= -->
 <div class="panel" id="p-cli" hidden>
   <section class="sec">
@@ -591,6 +738,7 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     <div class="card">
       <p class="hint">Tudo fica salvo apenas neste aparelho, no navegador. Ninguém mais vê. Se você limpar os dados do navegador ou trocar de celular, precisa cadastrar de novo.</p>
       <button type="button" class="btn" id="exportar">Baixar backup das clientes</button>
+      <button type="button" class="btn" id="exportarLeads">Baixar backup dos leads</button>
     </div>
   </section>
 </div>
@@ -600,6 +748,8 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
   Ferramenta de precificação para as artesãs do treinamento.
 </footer>
 </main>
+
+<div class="toast" id="toast" hidden></div>
 
 <div class="sticky" id="sticky">
   <div class="wrap">
@@ -635,8 +785,16 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   };
 
+  var toastTimer = null;
+  function toast(txt){
+    var t = el('toast');
+    t.textContent = txt; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, 3200);
+  }
+
   /* =============== ABAS =============== */
-  var abas = [['t-calc','p-calc'],['t-cli','p-cli'],['t-neg','p-neg']];
+  var abas = [['t-calc','p-calc'],['t-lead','p-lead'],['t-cli','p-cli'],['t-neg','p-neg']];
   function irPara(id){
     abas.forEach(function(a){
       var sel = a[0] === id;
@@ -1114,20 +1272,331 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
   });
   el('cBusca').addEventListener('input', renderClientes);
 
-  el('exportar').addEventListener('click', function(){
-    var l = store.get('mb_clientes', []);
-    var csv = 'Nome;WhatsApp;Modelo;Ultima compra\n' + l.map(function(c){
-      return [c.nome, c.zap, c.modelo, dataBR(c.data)].map(function(v){
-        return '"' + String(v||'').replace(/"/g,'""') + '"';
-      }).join(';');
+  function baixarCSV(nomeArquivo, cabecalho, linhas){
+    var csv = cabecalho + '\n' + linhas.map(function(cols){
+      return cols.map(function(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }).join(';');
     }).join('\n');
     var blob = new Blob(['﻿' + csv], {type:'text/csv;charset=utf-8'});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'clientes-montbags.csv';
+    a.download = nomeArquivo;
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  el('exportar').addEventListener('click', function(){
+    baixarCSV('clientes-montbags.csv', 'Nome;WhatsApp;Modelo;Ultima compra',
+      store.get('mb_clientes', []).map(function(c){
+        return [c.nome, c.zap, c.modelo, dataBR(c.data)];
+      }));
   });
+
+  el('exportarLeads').addEventListener('click', function(){
+    baixarCSV('leads-montbags.csv', 'Nome;Origem;Contato;Interesse;Etapa;Entrou em;Movido em',
+      store.get('mb_leads', []).map(function(l){
+        return [l.nome, l.origem, l.contato, l.obs,
+                (ETAPAS[l.etapa|0] || {}).nome || '', dataBR(l.criado), dataBR(l.movido)];
+      }));
+  });
+
+  /* =============== LEADS (FUNIL) =============== */
+  var ETAPAS = [
+    { nome:'Contato 1', desc:'Primeira mensagem' },
+    { nome:'Contato 2', desc:'Lembrete' },
+    { nome:'Contato 3', desc:'Última tentativa' },
+    { nome:'Vendeu',    desc:'Fechou a venda' }
+  ];
+  var MSG_PADRAO = [
+    'Oi {nome}, tudo bem? 💛 Vi que você se interessou pelas minhas bolsas de crochê. Posso te mandar as fotos dos modelos que tenho prontos?',
+    'Oi {nome}! Passando pra saber se você conseguiu ver as fotos 😊 Tenho um modelo que combina bastante com o que você me falou. Quer que eu separe pra você?',
+    'Oi {nome}, tudo bem? Essa semana consigo fazer a sua bolsa com uma condição especial e entregar rapidinho. Posso reservar a sua?',
+    'Oi {nome}! Sua bolsa ficou pronta 😍 Muito obrigada pela confiança. Se você gostar, me marca nas fotos — e qualquer dúvida sobre como cuidar da peça, é só me chamar.'
+  ];
+
+  function hojeISO(){ return new Date().toISOString().slice(0,10); }
+  function lerMsgs(){
+    var m = store.get('mb_msgs', null);
+    if(!m || !m.length) return MSG_PADRAO.slice();
+    return MSG_PADRAO.map(function(p,i){ return typeof m[i] === 'string' ? m[i] : p; });
+  }
+  function handleIg(s){
+    return String(s||'').trim()
+      .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+      .replace(/[?/].*$/, '')
+      .replace(/^@+/, '');
+  }
+  function copiar(txt, ok){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fallback(txt, ok); });
+    } else fallback(txt, ok);
+  }
+
+  /* ----- formulário de novo lead ----- */
+  var origemSel = 'whatsapp';
+  Array.prototype.forEach.call(el('lOrigem').children, function(b){
+    b.addEventListener('click', function(){
+      origemSel = b.getAttribute('data-origem');
+      Array.prototype.forEach.call(el('lOrigem').children, function(o){
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      var ig = origemSel === 'instagram';
+      el('lContatoLbl').textContent = ig ? '@ do Instagram' : 'Número do WhatsApp';
+      el('lContato').placeholder = ig ? '@fernanda.lima' : '(31) 99999-8888';
+      el('lContato').setAttribute('inputmode', ig ? 'text' : 'tel');
+      el('lContato').focus();
+    });
+  });
+
+  el('lSalvar').addEventListener('click', function(){
+    var nome = el('lNome').value.trim();
+    if(!nome){ el('lNome').focus(); toast('Escreva o nome do lead.'); return; }
+    var l = store.get('mb_leads', []);
+    l.push({
+      id: 'L' + Date.now() + Math.floor(Math.random()*1000),
+      nome: nome,
+      origem: origemSel,
+      contato: origemSel === 'instagram' ? handleIg(el('lContato').value) : el('lContato').value.trim(),
+      obs: el('lObs').value.trim(),
+      etapa: 0,
+      criado: hojeISO(),
+      movido: hojeISO()
+    });
+    store.set('mb_leads', l);
+    el('lNome').value = ''; el('lContato').value = ''; el('lObs').value = '';
+    renderBoard();
+    toast(nome + ' entrou no Contato 1');
+  });
+
+  /* ----- montagem do quadro ----- */
+  var msgAbertas = {};
+
+  function renderBoard(){
+    var leads = store.get('mb_leads', []);
+    var msgs = lerMsgs();
+    var board = el('board');
+    board.innerHTML = '';
+
+    ETAPAS.forEach(function(et, idx){
+      var daEtapa = leads.filter(function(l){ return (l.etapa|0) === idx; });
+
+      var bloco = document.createElement('div');
+      bloco.className = 'etapa' + (idx === 3 ? ' fim' : '');
+      bloco.innerHTML =
+        '<div class="etapa-head">' +
+          '<span class="etapa-num">' + (idx === 3 ? '✓' : (idx+1)) + '</span>' +
+          '<span class="etapa-nome">' + et.nome + '<small>' + et.desc + '</small></span>' +
+          '<span class="etapa-cont">' + daEtapa.length + '</span>' +
+        '</div>' +
+        '<details class="etapa-msg"' + (msgAbertas[idx] ? ' open' : '') + '>' +
+          '<summary>Mensagem desta etapa</summary>' +
+          '<div class="corpo">' +
+            '<textarea rows="4" aria-label="Mensagem do ' + et.nome + '"></textarea>' +
+            '<p class="hint">Escreva <b>{nome}</b> onde entra o nome da pessoa.</p>' +
+          '</div>' +
+        '</details>' +
+        '<div class="zona" data-drop="' + idx + '"></div>';
+
+      var det = bloco.querySelector('details');
+      det.addEventListener('toggle', function(){ msgAbertas[idx] = det.open; });
+
+      var ta = bloco.querySelector('textarea');
+      ta.value = msgs[idx];
+      ta.addEventListener('input', function(){
+        var atual = lerMsgs();
+        atual[idx] = ta.value;
+        store.set('mb_msgs', atual);
+      });
+
+      var zona = bloco.querySelector('.zona');
+      if(!daEtapa.length){
+        zona.innerHTML = '<div class="vazio">' +
+          (idx === 0 ? 'Nenhum lead aqui ainda.' : 'Arraste um lead para cá.') + '</div>';
+      } else {
+        daEtapa.forEach(function(lead){ zona.appendChild(cartaoLead(lead, idx, msgs[idx])); });
+      }
+      board.appendChild(bloco);
+    });
+  }
+
+  function cartaoLead(lead, idx, msg){
+    var texto = String(msg || '').replace(/\{nome\}/g, lead.nome.split(' ')[0]);
+    var ig = lead.origem === 'instagram';
+    var alvo = ig
+      ? (lead.contato ? 'https://ig.me/m/' + encodeURIComponent(lead.contato) : '')
+      : (linkZap(lead.contato) ? linkZap(lead.contato) + '?text=' + encodeURIComponent(texto) : '');
+
+    var card = document.createElement('div');
+    card.className = 'lead';
+    card.setAttribute('data-id', lead.id);
+    card.innerHTML =
+      '<div class="lead-topo">' +
+        '<button type="button" class="grip" aria-label="Arrastar ' + '">⠿</button>' +
+        '<div class="lead-main">' +
+          '<b></b><span class="de"></span><span class="obs"></span>' +
+          '<span class="selo"></span>' +
+        '</div>' +
+        '<button type="button" class="del" aria-label="Apagar lead">&times;</button>' +
+      '</div>' +
+      '<div class="lead-acoes"></div>';
+
+    card.querySelector('b').textContent = lead.nome;
+    card.querySelector('.de').textContent = lead.contato
+      ? (ig ? '@' + lead.contato : lead.contato)
+      : 'sem contato';
+    var obsEl = card.querySelector('.obs');
+    if(lead.obs) obsEl.textContent = lead.obs; else obsEl.remove();
+
+    var dias = diasDesde(lead.movido || lead.criado);
+    var selo = card.querySelector('.selo');
+    if(dias !== null && idx < 3 && dias >= 7){
+      selo.className = 'badge warn';
+      selo.textContent = 'parado há ' + dias + ' dias';
+    } else if(dias !== null){
+      selo.className = 'badge ok';
+      selo.textContent = dias === 0 ? 'hoje' : 'há ' + dias + (dias === 1 ? ' dia' : ' dias');
+    } else selo.remove();
+
+    /* botão da mensagem */
+    var acoes = card.querySelector('.lead-acoes');
+    var a = document.createElement('a');
+    a.className = 'msg';
+    a.textContent = ig ? '✉ Direct com msg' : '✆ WhatsApp com msg';
+    if(alvo){
+      a.href = alvo; a.target = '_blank'; a.rel = 'noopener';
+      if(ig){
+        // o Instagram não aceita texto pronto no link: copiamos para ela colar
+        a.addEventListener('click', function(){
+          copiar(texto, function(){ toast('Mensagem copiada — é só colar no Direct'); });
+        });
+      }
+    } else {
+      a.style.opacity = '.4'; a.style.pointerEvents = 'none';
+      a.textContent = 'sem contato';
+    }
+    acoes.appendChild(a);
+
+    /* avançar / virou cliente */
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'prox' + (idx === 3 ? ' vira' : '');
+    if(idx === 3){
+      b.textContent = 'Virou cliente';
+      b.addEventListener('click', function(){ viraCliente(lead.id); });
+    } else {
+      b.textContent = ETAPAS[idx+1].nome + ' ›';
+      b.addEventListener('click', function(){ moverLead(lead.id, idx+1); });
+    }
+    acoes.appendChild(b);
+
+    card.querySelector('.del').addEventListener('click', function(){
+      store.set('mb_leads', store.get('mb_leads', []).filter(function(x){ return x.id !== lead.id; }));
+      renderBoard();
+      toast(lead.nome + ' removido');
+    });
+
+    card.querySelector('.grip').addEventListener('pointerdown', function(ev){
+      comecarArrasto(ev, card, lead.id);
+    });
+    return card;
+  }
+
+  function moverLead(id, etapa){
+    var l = store.get('mb_leads', []);
+    for(var i=0;i<l.length;i++){
+      if(l[i].id === id){
+        if((l[i].etapa|0) === etapa){ renderBoard(); return; }
+        l[i].etapa = etapa;
+        l[i].movido = hojeISO();
+        store.set('mb_leads', l);
+        renderBoard();
+        toast(l[i].nome + ' → ' + ETAPAS[etapa].nome);
+        return;
+      }
+    }
+  }
+
+  function viraCliente(id){
+    var l = store.get('mb_leads', []);
+    var lead = null;
+    l.forEach(function(x){ if(x.id === id) lead = x; });
+    if(!lead) return;
+    var cls = store.get('mb_clientes', []);
+    cls.push({
+      nome: lead.nome,
+      zap: lead.origem === 'whatsapp' ? lead.contato : '',
+      data: hojeISO(),
+      modelo: lead.obs || ''
+    });
+    store.set('mb_clientes', cls);
+    store.set('mb_leads', l.filter(function(x){ return x.id !== id; }));
+    renderBoard();
+    renderClientes();
+    toast(lead.nome + ' foi para Clientes ✓');
+  }
+
+  /* ----- arrastar e soltar (dedo e mouse) ----- */
+  var arrasto = null;
+
+  function comecarArrasto(ev, card, id){
+    if(arrasto || ev.button === 2) return;
+    ev.preventDefault();
+    var r = card.getBoundingClientRect();
+    var g = card.cloneNode(true);
+    g.classList.add('fantasma');
+    g.style.width = r.width + 'px';
+    g.style.left = r.left + 'px';
+    g.style.top = r.top + 'px';
+    document.body.appendChild(g);
+    card.classList.add('arrastando');
+    document.body.classList.add('arrastando-lead');
+
+    arrasto = {
+      id: id, card: card, ghost: g, zona: null,
+      dx: ev.clientX - r.left, dy: ev.clientY - r.top,
+      y: ev.clientY,
+      rolar: setInterval(function(){
+        if(!arrasto) return;
+        var m = 96;
+        if(arrasto.y < m) window.scrollBy(0, -13);
+        else if(arrasto.y > window.innerHeight - m) window.scrollBy(0, 13);
+      }, 16)
+    };
+
+    document.addEventListener('pointermove', moverArrasto, {passive:false});
+    document.addEventListener('pointerup', soltarArrasto);
+    document.addEventListener('pointercancel', soltarArrasto);
+  }
+
+  function moverArrasto(ev){
+    if(!arrasto) return;
+    ev.preventDefault();
+    arrasto.y = ev.clientY;
+    arrasto.ghost.style.left = (ev.clientX - arrasto.dx) + 'px';
+    arrasto.ghost.style.top  = (ev.clientY - arrasto.dy) + 'px';
+
+    var sob = document.elementFromPoint(ev.clientX, ev.clientY);
+    var z = sob ? sob.closest('.zona') : null;
+    if(z !== arrasto.zona){
+      if(arrasto.zona) arrasto.zona.classList.remove('alvo');
+      arrasto.zona = z;
+      if(z) z.classList.add('alvo');
+    }
+  }
+
+  function soltarArrasto(){
+    if(!arrasto) return;
+    var z = arrasto.zona, id = arrasto.id;
+    clearInterval(arrasto.rolar);
+    if(arrasto.ghost.parentNode) arrasto.ghost.parentNode.removeChild(arrasto.ghost);
+    arrasto.card.classList.remove('arrastando');
+    if(z) z.classList.remove('alvo');
+    document.body.classList.remove('arrastando-lead');
+    document.removeEventListener('pointermove', moverArrasto, {passive:false});
+    document.removeEventListener('pointerup', soltarArrasto);
+    document.removeEventListener('pointercancel', soltarArrasto);
+    arrasto = null;
+    if(z) moverLead(id, parseInt(z.getAttribute('data-drop'), 10));
+  }
 
   /* =============== INSTALAR COMO APP =============== */
   var prompt_ = null;
@@ -1183,6 +1652,7 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
   el('cData').value = new Date().toISOString().slice(0,10);
   renderPecas();
   renderClientes();
+  renderBoard();
   atualizaMeta();
   pintaTimer();
   rodar();

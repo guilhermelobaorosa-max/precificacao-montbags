@@ -20,8 +20,21 @@ A taxa da venda entra por **markup divisor** — o preço sobe o suficiente para
 ## Abas
 
 - **Calcular** — a precificação da peça, com cronômetro que sobrevive ao fechar o app
+- **Leads** — funil de contato em 4 etapas (Contato 1 → 2 → 3 → Vendeu), com cartões
+  arrastáveis, mensagem pronta por etapa e link direto para WhatsApp ou Direct
 - **Clientes** — nome, WhatsApp e data da última compra, com alerta de quem passou de 90 dias
-- **Meu negócio** — custos fixos mensais e valor da hora, preenchidos uma vez só
+- **Negócio** — custos fixos mensais, valor da hora e backups em CSV
+
+### Funil de leads
+
+Cada lead guarda nome, origem (WhatsApp ou Instagram), contato, interesse e a etapa.
+O arraste usa Pointer Events com um clone flutuante e rolagem automática perto das bordas,
+porque HTML5 drag-and-drop não funciona em toque. Todo cartão também tem um botão `›`
+de avançar — o caminho confiável para quem não se dá bem com arrastar.
+
+As mensagens por etapa aceitam `{nome}`, trocado pelo primeiro nome da pessoa.
+No WhatsApp o texto vai pronto na URL (`wa.me/...?text=`). O Instagram não aceita texto
+pronto em link, então o app copia a mensagem para a área de transferência e abre o Direct.
 
 ## Dados
 
