@@ -1668,7 +1668,12 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
 
   if('serviceWorker' in navigator && location.protocol === 'https:'){
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./sw.js').catch(function(){});
+      /* updateViaCache:'none' obriga o navegador a buscar o sw.js na rede.
+         O GitHub Pages manda max-age=600, e sem isto a verificação de
+         atualização podia ser respondida pelo cache do próprio navegador. */
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(function(reg){ reg.update(); })
+        .catch(function(){});
     });
   }
 

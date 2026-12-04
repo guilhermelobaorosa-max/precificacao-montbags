@@ -1,6 +1,6 @@
 /* Precificação MONTBAGS — service worker.
    Suba o número da versão a cada publicação para forçar a atualização nos aparelhos. */
-var VERSAO = 'montbags-v4';
+var VERSAO = 'montbags-v5';
 
 var SHELL = [
   './',
@@ -16,7 +16,15 @@ var SHELL = [
 self.addEventListener('install', function(e){
   e.waitUntil(
     caches.open(VERSAO)
-      .then(function(c){ return c.addAll(SHELL); })
+      .then(function(c){
+        // cache:'reload' pelo mesmo motivo do navigate: addAll aceitaria uma
+        // resposta velha do cache do navegador e congelaria a versão antiga.
+        return Promise.all(SHELL.map(function(u){
+          return fetch(new Request(u, { cache:'reload' })).then(function(res){
+            if(res && res.ok) return c.put(u, res);
+          });
+        }));
+      })
       .then(function(){ return self.skipWaiting(); })
   );
 });
@@ -37,9 +45,13 @@ self.addEventListener('fetch', function(e){
 
   // A página em si: rede primeiro, para a artesã receber atualizações.
   // Sem internet, cai no cache e o app abre igual.
+  //
+  // cache:'reload' é essencial: o GitHub Pages manda max-age=600 no HTML, e um
+  // fetch comum podia ser respondido pelo cache do navegador — a aluna abria o
+  // app e via a versão antiga, que ainda por cima era gravada no cache novo.
   if(req.mode === 'navigate'){
     e.respondWith(
-      fetch(req).then(function(res){
+      fetch(new Request(req.url, { cache:'reload', credentials:'same-origin' })).then(function(res){
         var copia = res.clone();
         caches.open(VERSAO).then(function(c){ c.put('./index.html', copia); });
         return res;
