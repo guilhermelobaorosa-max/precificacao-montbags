@@ -77,6 +77,20 @@ Instalável na tela de início, com ícone próprio, tela cheia e funcionamento 
 **Ao publicar uma nova versão, suba o número em `VERSAO` dentro de `sw.js`.**
 Sem isso, aparelhos que já instalaram continuam abrindo a versão antiga do cache.
 
+### Como a atualização chega no celular da aluna
+
+Ela só abre o app, com internet. O service worker busca a página na rede, troca o
+cache e apaga o antigo; os dados em `localStorage` não são tocados. Não precisa
+desinstalar nem reinstalar — só é preciso reinstalar se os ícones ou o manifesto
+mudarem.
+
+As três buscas envolvidas **têm de furar o cache HTTP do navegador**, porque o
+GitHub Pages manda `Cache-Control: max-age=600`: o `fetch` do `navigate`, o do
+`install` e a verificação do próprio `sw.js` (`updateViaCache:'none'`). Sem isso,
+por até 10 minutos depois de publicar a aluna abria o app e recebia a versão
+anterior — e o service worker gravava essa página velha dentro do cache novo,
+onde ela ficaria até a busca seguinte dar certo. Já aconteceu de verdade aqui.
+
 ## Publicação
 
 Hospedado no GitHub Pages a partir da branch `main`, pasta raiz.
