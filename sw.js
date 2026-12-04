@@ -1,6 +1,6 @@
 /* Precificação MONTBAGS — service worker.
    Suba o número da versão a cada publicação para forçar a atualização nos aparelhos. */
-var VERSAO = 'montbags-v3';
+var VERSAO = 'montbags-v4';
 
 var SHELL = [
   './',

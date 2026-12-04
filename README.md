@@ -46,6 +46,16 @@ As mensagens por etapa aceitam `{nome}`, trocado pelo primeiro nome da pessoa.
 No WhatsApp o texto vai pronto na URL (`wa.me/...?text=`). O Instagram não aceita texto
 pronto em link, então o app copia a mensagem para a área de transferência e abre o Direct.
 
+## Aparência
+
+O app é **sempre escuro**, não importa o tema do celular — o verde profundo com o
+dourado é a identidade MONTBAGS e separa melhor os cartões do fundo. Antes ele seguia
+o `prefers-color-scheme` do aparelho, então cada aluna via uma coisa diferente.
+
+A paleta clara continua no arquivo, em `:root[data-theme="light"]`: para voltar a ela
+basta pôr `data-theme="light"` no `<html>`. Quem mexer nos tokens precisa conferir o
+contraste nos dois — o `--ink-3` e o `✓` da etapa "Vendeu" já falharam nessa troca.
+
 ## Dados
 
 Tudo fica no `localStorage` do aparelho da artesã. Nada é enviado para servidor nenhum.
