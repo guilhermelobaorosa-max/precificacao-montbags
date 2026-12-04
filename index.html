@@ -325,6 +325,7 @@ button:focus-visible{outline:2px solid var(--gold-deco);outline-offset:2px}
   display:inline-flex;align-items:center;justify-content:center;
 }
 .etapa.fim .etapa-num{background:var(--good);color:#FFF}
+.etapa.base .etapa-num{background:var(--gold-deco);color:#012626}
 .etapa-nome{flex:1;min-width:0;font-size:13px;font-weight:800;letter-spacing:.02em}
 .etapa-nome small{
   display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
@@ -645,6 +646,8 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     <p class="hint" style="padding:10px 2px 0">
       Arraste pelo <b>⠿</b> para mover entre etapas, ou use a seta <b>›</b>.
       O botão escuro abre a conversa com a mensagem daquela etapa já escrita.
+      Quem não comprou depois dos 3 contatos vai para a <b>Base de contatos</b>:
+      ninguém se perde, e é dessa base que saem as próximas ofertas.
     </p>
   </section>
 </div>
@@ -1193,7 +1196,7 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     if(!iso) return null;
     var d = new Date(iso + 'T12:00:00');
     if(isNaN(d)) return null;
-    return Math.floor((Date.now() - d.getTime()) / 86400000);
+    return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
   }
   function dataBR(iso){
     if(!iso) return 'sem data';
@@ -1265,7 +1268,7 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     if(editando > -1){ l[editando] = c; editando = -1; } else l.push(c);
     store.set('mb_clientes', l);
     el('cNome').value = ''; el('cZap').value = ''; el('cModelo').value = '';
-    el('cData').value = new Date().toISOString().slice(0,10);
+    el('cData').value = hojeISO();
     el('cSalvar').textContent = 'Salvo!';
     setTimeout(function(){ el('cSalvar').textContent = 'Salvar cliente'; }, 1600);
     renderClientes();
@@ -1301,19 +1304,45 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
 
   /* =============== LEADS (FUNIL) =============== */
   var ETAPAS = [
-    { nome:'Contato 1', desc:'Primeira mensagem' },
-    { nome:'Contato 2', desc:'Lembrete' },
-    { nome:'Contato 3', desc:'Última tentativa' },
-    { nome:'Vendeu',    desc:'Fechou a venda' }
+    { nome:'Contato 1',        desc:'Primeira mensagem' },
+    { nome:'Contato 2',        desc:'Lembrete' },
+    { nome:'Contato 3',        desc:'Última tentativa' },
+    { nome:'Base de contatos', desc:'Guardar para ofertar depois', curto:'Guardar na base' },
+    { nome:'Vendeu',           desc:'Fechou a venda' }
   ];
+  var BASE = 3;                    // a base de contatos
+  var ULTIMA = ETAPAS.length - 1;  // Vendeu
   var MSG_PADRAO = [
     'Oi {nome}, tudo bem? 💛 Vi que você se interessou pelas minhas bolsas de crochê. Posso te mandar as fotos dos modelos que tenho prontos?',
     'Oi {nome}! Passando pra saber se você conseguiu ver as fotos 😊 Tenho um modelo que combina bastante com o que você me falou. Quer que eu separe pra você?',
     'Oi {nome}, tudo bem? Essa semana consigo fazer a sua bolsa com uma condição especial e entregar rapidinho. Posso reservar a sua?',
+    'Oi {nome}, tudo bem? 💛 Lembrei de você! Acabei de terminar modelos novos e estou com uma condição especial essa semana. Quer que eu te mande as fotos?',
     'Oi {nome}! Sua bolsa ficou pronta 😍 Muito obrigada pela confiança. Se você gostar, me marca nas fotos — e qualquer dúvida sobre como cuidar da peça, é só me chamar.'
   ];
 
-  function hojeISO(){ return new Date().toISOString().slice(0,10); }
+  /* Antes a última etapa era a 3 (Vendeu). Com a Base de contatos no meio,
+     quem já estava em "Vendeu" precisa andar para a 4, senão aparece na base. */
+  function migrarFunil(){
+    if((store.get('mb_funil_v', 1) | 0) >= 2) return;
+    var l = store.get('mb_leads', []), mexeu = false;
+    l.forEach(function(x){ if((x.etapa|0) >= BASE){ x.etapa = ULTIMA; mexeu = true; } });
+    if(mexeu) store.set('mb_leads', l);
+    var m = store.get('mb_msgs', null);
+    if(m && m.length >= 4){
+      var n = m.slice(0, 3);
+      n[BASE] = MSG_PADRAO[BASE];                                    // mensagem nova
+      n[ULTIMA] = typeof m[3] === 'string' ? m[3] : MSG_PADRAO[ULTIMA]; // a dela, de Vendeu
+      store.set('mb_msgs', n);
+    }
+    store.set('mb_funil_v', 2);
+  }
+
+  /* Data de hoje no fuso do aparelho. toISOString() devolve UTC e, depois das 21h
+     no Brasil, gravaria a data de amanhã — o que fazia o selo mostrar "há -1 dias". */
+  function hojeISO(){
+    var d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
   function lerMsgs(){
     var m = store.get('mb_msgs', null);
     if(!m || !m.length) return MSG_PADRAO.slice();
@@ -1380,10 +1409,10 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
       var daEtapa = leads.filter(function(l){ return (l.etapa|0) === idx; });
 
       var bloco = document.createElement('div');
-      bloco.className = 'etapa' + (idx === 3 ? ' fim' : '');
+      bloco.className = 'etapa' + (idx === ULTIMA ? ' fim' : (idx === BASE ? ' base' : ''));
       bloco.innerHTML =
         '<div class="etapa-head">' +
-          '<span class="etapa-num">' + (idx === 3 ? '✓' : (idx+1)) + '</span>' +
+          '<span class="etapa-num">' + (idx === ULTIMA ? '✓' : (idx === BASE ? '◎' : (idx+1))) + '</span>' +
           '<span class="etapa-nome">' + et.nome + '<small>' + et.desc + '</small></span>' +
           '<span class="etapa-cont">' + daEtapa.length + '</span>' +
         '</div>' +
@@ -1410,7 +1439,9 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
       var zona = bloco.querySelector('.zona');
       if(!daEtapa.length){
         zona.innerHTML = '<div class="vazio">' +
-          (idx === 0 ? 'Nenhum lead aqui ainda.' : 'Arraste um lead para cá.') + '</div>';
+          (idx === 0 ? 'Nenhum lead aqui ainda.'
+           : idx === BASE ? 'Quem não comprou agora fica guardado aqui para a próxima oferta.'
+           : 'Arraste um lead para cá.') + '</div>';
       } else {
         daEtapa.forEach(function(lead){ zona.appendChild(cartaoLead(lead, idx, msgs[idx])); });
       }
@@ -1448,9 +1479,12 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
 
     var dias = diasDesde(lead.movido || lead.criado);
     var selo = card.querySelector('.selo');
-    if(dias !== null && idx < 3 && dias >= 7){
+    if(dias !== null && idx < BASE && dias >= 7){
       selo.className = 'badge warn';
       selo.textContent = 'parado há ' + dias + ' dias';
+    } else if(dias !== null && idx === BASE && dias >= 30){
+      selo.className = 'badge warn';
+      selo.textContent = 'pronto para oferta';
     } else if(dias !== null){
       selo.className = 'badge ok';
       selo.textContent = dias === 0 ? 'hoje' : 'há ' + dias + (dias === 1 ? ' dia' : ' dias');
@@ -1478,12 +1512,12 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     /* avançar / virou cliente */
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'prox' + (idx === 3 ? ' vira' : '');
-    if(idx === 3){
+    b.className = 'prox' + (idx === ULTIMA ? ' vira' : '');
+    if(idx === ULTIMA){
       b.textContent = 'Virou cliente';
       b.addEventListener('click', function(){ viraCliente(lead.id); });
     } else {
-      b.textContent = ETAPAS[idx+1].nome + ' ›';
+      b.textContent = (ETAPAS[idx+1].curto || ETAPAS[idx+1].nome) + ' ›';
       b.addEventListener('click', function(){ moverLead(lead.id, idx+1); });
     }
     acoes.appendChild(b);
@@ -1649,9 +1683,10 @@ footer b{letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(-
     el('hora').value = neg.hora || '';
   }
   fiosBox.appendChild(fioRow());
-  el('cData').value = new Date().toISOString().slice(0,10);
+  el('cData').value = hojeISO();
   renderPecas();
   renderClientes();
+  migrarFunil();
   renderBoard();
   atualizaMeta();
   pintaTimer();
